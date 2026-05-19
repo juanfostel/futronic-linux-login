@@ -4,7 +4,8 @@ Estado actual:
 
 - Carpeta del proyecto: `C:\Users\admin\Desktop\futronic\futronic-linux-login`
 - Usuario CachyOS: `juan`
-- GitHub login/email indicado por el usuario: `juanfostel@gmail.com`
+- Usuario GitHub: `juanfostel`
+- Email GitHub indicado por el usuario: `juanfostel@gmail.com`
 - Repo Git local inicializado.
 - Commit local creado:
 
@@ -32,14 +33,10 @@ Opcion B, si el repo ya existe en GitHub:
 
 ```bash
 cd /ruta/a/futronic-linux-login
-git remote add origin https://github.com/TU_USUARIO_GITHUB/futronic-linux-login.git
+git remote add origin https://github.com/juanfostel/futronic-linux-login.git
 git branch -M main
 git push -u origin main
 ```
-
-Nota: `juanfostel@gmail.com` es el login/email indicado. Para la URL
-`https://github.com/TU_USUARIO_GITHUB/futronic-linux-login.git` usar el nombre
-de usuario real de GitHub si no coincide con el email.
 
 Si Git pide marcar el directorio como seguro en Windows:
 
@@ -52,7 +49,7 @@ git config --global --add safe.directory C:/Users/admin/Desktop/futronic/futroni
 ```bash
 sudo pacman -S --needed base-devel pam libusb-compat kwallet-pam git
 
-git clone https://github.com/TU_USUARIO_GITHUB/futronic-linux-login.git
+git clone https://github.com/juanfostel/futronic-linux-login.git
 cd futronic-linux-login
 
 bash -n scripts/install-cachy.sh
