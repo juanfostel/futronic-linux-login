@@ -7,17 +7,34 @@ Estado actual:
 - Usuario GitHub: `juanfostel`
 - Email GitHub indicado por el usuario: `juanfostel@gmail.com`
 - Repo Git local inicializado.
+- Repo GitHub publico creado: `https://github.com/juanfostel/futronic-linux-login`
+- Remoto local configurado:
+
+```text
+origin https://github.com/juanfostel/futronic-linux-login.git
+```
+
 - Commit local creado:
 
 ```text
 f2580ce Add Futronic KDE login integration
 ```
 
-No se pudo hacer push a GitHub desde Codex porque:
+Commits locales pendientes de estar en GitHub:
 
-- `gh auth status` indica que no hay sesion GitHub iniciada.
-- La integracion GitHub de Codex fallo por red.
-- El navegador controlado por Codex abre `https://github.com/new`, pero queda en login.
+```text
+e465ce5 Record GitHub username
+3739fae Record CachyOS and GitHub user details
+e3366b8 Document GitHub deploy next steps
+f2580ce Add Futronic KDE login integration
+```
+
+No se pudo completar el push a GitHub desde Codex porque:
+
+- `gh auth status` indica que no hay sesion GitHub CLI iniciada.
+- `git push -u origin main` fallo con `403`.
+- Git Credential Manager intento subir como `chatgptparametrico`, pero el repo pertenece a `juanfostel`.
+- Hay que autenticar Git/GitHub CLI como `juanfostel` y volver a ejecutar el push.
 
 ## Continuar deploy a GitHub
 
@@ -26,10 +43,26 @@ Opcion A, usando GitHub CLI:
 ```bash
 cd /ruta/a/futronic-linux-login
 gh auth login
-gh repo create futronic-linux-login --public --source=. --remote=origin --push
+gh auth setup-git
+git push -u origin main
 ```
 
-Opcion B, si el repo ya existe en GitHub:
+Si hay credenciales de otra cuenta guardadas, cerrar esa sesion primero:
+
+```bash
+gh auth logout --hostname github.com
+git credential-manager github logout
+```
+
+Luego volver a iniciar sesion como `juanfostel`:
+
+```bash
+gh auth login --hostname github.com --git-protocol https --web --scopes repo
+gh auth setup-git
+git push -u origin main
+```
+
+Opcion B, si se trabaja desde otra maquina:
 
 ```bash
 cd /ruta/a/futronic-linux-login
