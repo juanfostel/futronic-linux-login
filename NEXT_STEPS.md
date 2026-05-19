@@ -3,6 +3,8 @@
 Estado actual:
 
 - Carpeta del proyecto: `C:\Users\admin\Desktop\futronic\futronic-linux-login`
+- Usuario CachyOS: `juan`
+- GitHub login/email indicado por el usuario: `juanfostel@gmail.com`
 - Repo Git local inicializado.
 - Commit local creado:
 
@@ -30,10 +32,14 @@ Opcion B, si el repo ya existe en GitHub:
 
 ```bash
 cd /ruta/a/futronic-linux-login
-git remote add origin https://github.com/TU_USUARIO/futronic-linux-login.git
+git remote add origin https://github.com/TU_USUARIO_GITHUB/futronic-linux-login.git
 git branch -M main
 git push -u origin main
 ```
+
+Nota: `juanfostel@gmail.com` es el login/email indicado. Para la URL
+`https://github.com/TU_USUARIO_GITHUB/futronic-linux-login.git` usar el nombre
+de usuario real de GitHub si no coincide con el email.
 
 Si Git pide marcar el directorio como seguro en Windows:
 
@@ -46,14 +52,14 @@ git config --global --add safe.directory C:/Users/admin/Desktop/futronic/futroni
 ```bash
 sudo pacman -S --needed base-devel pam libusb-compat kwallet-pam git
 
-git clone https://github.com/TU_USUARIO/futronic-linux-login.git
+git clone https://github.com/TU_USUARIO_GITHUB/futronic-linux-login.git
 cd futronic-linux-login
 
 bash -n scripts/install-cachy.sh
-sudo ./scripts/install-cachy.sh --enable-kwallet-prompt TU_USUARIO --fingerprint-and-password --pam sddm --pam kde
+sudo ./scripts/install-cachy.sh --enable-kwallet-prompt juan --fingerprint-and-password --pam sddm --pam kde
 
-sudo futronic-auth enroll TU_USUARIO
-sudo futronic-auth verify TU_USUARIO
+sudo futronic-auth enroll juan
+sudo futronic-auth verify juan
 
 systemctl --user daemon-reload
 systemctl --user enable --now futronic-lockwatch.service
@@ -66,7 +72,7 @@ Para que Brave guarde contrasenas en KWallet sin mostrar cartel aparte, no usar
 `--password-store=basic`. El modo recomendado es:
 
 ```bash
-sudo ./scripts/install-cachy.sh --enable-kwallet-prompt TU_USUARIO --fingerprint-and-password --pam sddm --pam kde
+sudo ./scripts/install-cachy.sh --enable-kwallet-prompt juan --fingerprint-and-password --pam sddm --pam kde
 ```
 
 Esto exige huella y despues contrasena. PAM recibe la contrasena real,
